@@ -220,7 +220,7 @@
      Interactive Slide-Up Cards (Academics Subpages: Click & Keyboard Support)
      ------------------------------------------------------------------------ */
   function initInteractiveCards() {
-    var cards = document.querySelectorAll('.approach-card, .skill-card, .day-step');
+    var cards = document.querySelectorAll('.approach-card, .skill-card, .day-step, .facility-card:not(a)');
     if (!cards.length) return;
 
     cards.forEach(function (card) {

@@ -950,10 +950,12 @@ p:last-child {
 /* Facility Image-First Slide-Up Cards */
 .facility-card {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
   overflow: hidden;
   aspect-ratio: 5 / 4;
-  min-height: 290px;
 }
 
 .facility-card:focus-visible {
@@ -1018,13 +1020,15 @@ p:last-child {
 }
 
 .facility-card:hover .facility-card__content,
-.facility-card:focus-within .facility-card__content {
+.facility-card:focus-within .facility-card__content,
+.facility-card.is-expanded .facility-card__content {
   transform: translateY(0);
   background-color: rgba(12, 41, 83, 0.78);
 }
 
 .facility-card:hover .facility-card__content p,
-.facility-card:focus-within .facility-card__content p {
+.facility-card:focus-within .facility-card__content p,
+.facility-card.is-expanded .facility-card__content p {
   opacity: 1;
   transition-delay: 0.08s;
 }
@@ -1878,7 +1882,7 @@ textarea.form-control {
 
 .programme-slide-card {
   aspect-ratio: 16 / 11;
-  min-height: 320px;
+  min-height: 0;
   text-decoration: none;
 }
 
@@ -2329,6 +2333,24 @@ a.journey-step:hover {
   .card-grid-4,
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .facility-card {
+    aspect-ratio: 5 / 4;
+    min-height: 0;
+  }
+
+  .programme-slide-card {
+    aspect-ratio: 16 / 11;
+    min-height: 0;
+  }
+
+  .approach-card,
+  .skill-card,
+  .day-step {
+    min-height: 180px;
+    padding: 24px 20px;
   }
 
   .footer-grid {
@@ -2392,10 +2414,22 @@ a.journey-step:hover {
   .card-grid-3,
   .card-grid-2,
   .card-grid-4,
+  .programme-grid,
+  .journey-nav__grid,
+  .day-journey,
   .gallery-grid,
   .form-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .facility-card {
+    padding: 0;
   }
 
   .form-card,
@@ -2413,16 +2447,37 @@ a.journey-step:hover {
   .approach-card,
   .skill-card,
   .day-step {
-    min-height: 160px;
-    padding: 22px 18px;
+    min-height: 150px;
+    padding: 20px 18px;
   }
 
   .programme-slide-card {
-    min-height: 300px;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .facility-card:not(.programme-slide-card) {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .facility-card:not(.programme-slide-card) .facility-card__img--contain img {
+    padding: 16px 16px 76px;
   }
 
   .facility-card__content {
     padding: 14px 18px 18px;
+    transform: translateY(calc(100% - 68px));
+  }
+
+  .facility-card__content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .facility-card__content p {
+    font-size: 13.5px;
+    line-height: 1.5;
   }
 
   .parent-band {
