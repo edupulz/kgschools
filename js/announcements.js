@@ -75,9 +75,14 @@
           sep.textContent = '\u00b7';
           wrapper.appendChild(sep);
 
+          var basePath = document.documentElement.getAttribute('data-base-path') || '';
+          var resolvedUrl = /^https?:\/\//i.test(item.url) || item.url.charAt(0) === '/'
+            ? item.url
+            : basePath + item.url;
+
           var link = document.createElement('a');
           link.className = 'announcement-bar__link';
-          link.href = item.url;
+          link.href = resolvedUrl;
           link.textContent = item.linkText + ' \u2192';
           if (isClone) {
             link.tabIndex = -1;

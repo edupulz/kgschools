@@ -63,9 +63,33 @@
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
-        <a href="academics.html">Academics</a>
-        <a href="extracurricular.html">Extra Curricular</a>
-        <a href="infrastructure.html">Infrastructure</a>
+        <div class="nav-dropdown">
+          <a href="academics.html" class="nav-dropdown__toggle" id="academicsDropdownBtn" aria-expanded="false" aria-controls="academicsDropdownMenu">
+            <span>Academics</span>
+            <svg class="nav-dropdown__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="nav-dropdown__menu" id="academicsDropdownMenu" aria-labelledby="academicsDropdownBtn">
+            <a href="academics.html">Academic Overview</a>
+            <a href="academics/pre-primary.html">Pre-Primary (Kindergarten)</a>
+            <a href="academics/primary.html">Primary (Classes I–V)</a>
+            <a href="academics/secondary.html">Secondary (Classes VI–X)</a>
+            <a href="academics/higher-secondary.html">Higher Secondary (Classes XI–XII)</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown__toggle" id="facilitiesDropdownBtn" aria-expanded="false" aria-controls="facilitiesDropdownMenu">
+            <span>Facilities</span>
+            <svg class="nav-dropdown__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown__menu" id="facilitiesDropdownMenu" aria-labelledby="facilitiesDropdownBtn">
+            <a href="infrastructure.html">Infrastructure &amp; Facilities</a>
+            <a href="extracurricular.html">Extra Curricular Activities</a>
+          </div>
+        </div>
         <a href="join-the-team.html">Careers</a>
         <a href="admission.html" class="btn btn--maroon main-nav__mobile-cta">Admission Open</a>
       </nav>
@@ -283,10 +307,9 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="academics.html">Academics</a></li>
-          <li><a href="extracurricular.html">Extra Curricular</a></li>
-          <li><a href="infrastructure.html">Infrastructure</a></li>
+          <li><a href="infrastructure.html">Facilities</a></li>
+          <li><a href="join-the-team.html">Careers</a></li>
           <li><a href="admission.html">Admission</a></li>
-          <li><a href="join-the-team.html">Join the Team</a></li>
         </ul>
       </div>
       <div>

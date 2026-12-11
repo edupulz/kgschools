@@ -8,10 +8,12 @@
   document.addEventListener('DOMContentLoaded', function () {
     initStickyHeader();
     initMobileMenu();
+    initNavDropdown();
     initActiveNav();
     initRevealObserver();
     initScrollToTop();
     initGalleryLightbox();
+    initInteractiveCards();
     initForms();
   });
 
@@ -91,18 +93,93 @@
   }
 
   /* ------------------------------------------------------------------------
+     Navigation Dropdown Menus (Academics & Facilities)
+     ------------------------------------------------------------------------ */
+  function initNavDropdown() {
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    if (!dropdowns.length) return;
+
+    function closeAll(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd !== except) {
+          dd.classList.remove('is-open');
+          var t = dd.querySelector('.nav-dropdown__toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    dropdowns.forEach(function (dropdown) {
+      var btn = dropdown.querySelector('.nav-dropdown__toggle');
+      if (!btn) return;
+
+      function setOpen(open) {
+        if (open) closeAll(dropdown);
+        dropdown.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      btn.addEventListener('click', function (e) {
+        if (btn.tagName === 'A') {
+          if (window.innerWidth <= 900 && !dropdown.classList.contains('is-open')) {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(true);
+          }
+          return;
+        }
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('is-open'));
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        dropdowns.forEach(function (dd) {
+          if (dd.classList.contains('is-open')) {
+            dd.classList.remove('is-open');
+            var t = dd.querySelector('.nav-dropdown__toggle');
+            if (t) {
+              t.setAttribute('aria-expanded', 'false');
+              t.focus();
+            }
+          }
+        });
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      dropdowns.forEach(function (dd) {
+        if (dd.classList.contains('is-open') && !dd.contains(e.target)) {
+          dd.classList.remove('is-open');
+          var t = dd.querySelector('.nav-dropdown__toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Active Navigation Link Based on Current Page
      ------------------------------------------------------------------------ */
   function initActiveNav() {
-    var current = window.location.pathname.split('/').pop() || 'index.html';
-    if (current === '') current = 'index.html';
+    function normalizePath(p) {
+      return (p || '/').replace(/\/index\.html$/i, '/');
+    }
 
+    var currentPath = normalizePath(window.location.pathname);
     var links = document.querySelectorAll('.main-nav a[href]');
+
     links.forEach(function (link) {
-      var href = link.getAttribute('href');
-      if (href === current) {
+      var linkPath = normalizePath(link.pathname);
+      if (linkPath === currentPath) {
         link.classList.add('is-active');
         link.setAttribute('aria-current', 'page');
+        var parentDropdown = link.closest('.nav-dropdown');
+        if (parentDropdown) {
+          var toggle = parentDropdown.querySelector('.nav-dropdown__toggle');
+          if (toggle) toggle.classList.add('is-active');
+        }
       }
     });
   }
@@ -136,6 +213,47 @@
 
     items.forEach(function (el) {
       observer.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive Slide-Up Cards (Academics Subpages: Click & Keyboard Support)
+     ------------------------------------------------------------------------ */
+  function initInteractiveCards() {
+    var cards = document.querySelectorAll('.approach-card, .skill-card, .day-step');
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+      if (!card.hasAttribute('tabindex')) {
+        card.setAttribute('tabindex', '0');
+      }
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-expanded', 'false');
+
+      function toggleCard() {
+        var isExpanded = card.classList.toggle('is-expanded');
+        card.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      }
+
+      card.addEventListener('click', function () {
+        toggleCard();
+      });
+
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCard();
+        }
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      cards.forEach(function (card) {
+        if (card.classList.contains('is-expanded') && !card.contains(e.target)) {
+          card.classList.remove('is-expanded');
+          card.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
   }
 
