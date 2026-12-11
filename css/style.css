@@ -699,6 +699,10 @@ p:last-child {
     margin: 4px 0;
   }
 
+  .nav-dropdown__menu::before {
+    display: none;
+  }
+
   .nav-dropdown:hover .nav-dropdown__caret {
     transform: none;
   }
@@ -2313,6 +2317,20 @@ a.journey-step:hover {
   body {
     padding-top: 2px;
     background-color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  .brand__logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand__title {
+    font-size: 20px;
+  }
+
+  .brand__subtitle {
+    font-size: 12px;
   }
 
   .top-bar {
